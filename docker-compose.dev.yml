@@ -1,0 +1,9 @@
+# Hot reload runs on the host with `pnpm dev`.
+# This file only adds the host gateway so an API container can reach a server
+# you started on the laptop, at http://host.docker.internal:<port>.
+services:
+  api:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      MAX_RUN_MS: "180000"

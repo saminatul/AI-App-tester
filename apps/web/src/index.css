@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens are RGB channels so Tailwind opacity modifiers (bg-brand/10) work. */
+:root {
+  --paper: 245 246 247;
+  --sunk: 238 241 242;
+  --ink: 22 22 22;
+  --card: 255 255 255;
+  --line: 227 230 232;
+  --mist: 92 101 108;
+  --brand: 31 107 74;
+  --brand-dark: 23 79 55;
+  --accent: 31 107 74;
+  --pine: 31 107 74;
+  --clay: 154 59 47;
+  --gold: 161 92 7;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: 15 18 17;
+  --sunk: 22 26 25;
+  --ink: 240 243 242;
+  --card: 26 30 29;
+  --line: 47 54 52;
+  --mist: 166 176 172;
+  --brand: 37 128 88;
+  --brand-dark: 31 107 74;
+  --accent: 126 210 166;
+  --pine: 126 210 166;
+  --clay: 248 170 158;
+  --gold: 252 211 77;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  background: rgb(var(--card));
+  color: rgb(var(--ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 2px;
+}
+
+@keyframes phase-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--brand) / 0.35); }
+  50% { box-shadow: 0 0 0 6px rgb(var(--brand) / 0); }
+}
+
+.phase-live {
+  animation: phase-pulse 1.6s ease-out infinite;
+}
+
+@keyframes feed-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.feed-in {
+  animation: feed-in 0.25s ease-out;
+}
+
+@keyframes dot-blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.live-dot {
+  animation: dot-blink 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase-live, .feed-in, .live-dot { animation: none; }
+}
+
+@media print {
+  header, nav { display: none !important; }
+}

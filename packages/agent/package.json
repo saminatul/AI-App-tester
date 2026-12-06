@@ -1,0 +1,21 @@
+{
+  "name": "@ai-tester/agent",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-tester/analyzers": "workspace:*",
+    "@ai-tester/shared": "workspace:*",
+    "@ai-tester/testgen": "workspace:*",
+    "@anthropic-ai/sdk": "0.65.0",
+    "axe-core": "4.10.3",
+    "playwright": "1.55.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

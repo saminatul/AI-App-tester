@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Run {
+  id             String    @id
+  targetUrl      String
+  targetHost     String
+  status         String
+  mode           String
+  startedAt      DateTime
+  finishedAt     DateTime?
+  healthScore    Int?
+  recommendation String?
+  reportJson     String?
+  error          String?
+}
+
+model Dismissal {
+  id          String   @id
+  targetHost  String
+  fingerprint String
+  status      String
+  updatedAt   DateTime @updatedAt
+
+  @@unique([targetHost, fingerprint])
+}

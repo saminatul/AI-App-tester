@@ -1,0 +1,52 @@
+services:
+  demo-app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.demo
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      DATABASE_URL: file:/data/app.db
+      DATA_DIR: /data
+      PORT: "4000"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      MAX_STEPS: ${MAX_STEPS:-30}
+      MAX_PAGES: ${MAX_PAGES:-12}
+      MAX_RUN_MS: ${MAX_RUN_MS:-180000}
+      MAX_AI_CALLS: ${MAX_AI_CALLS:-40}
+      MAX_AI_TOKENS: ${MAX_AI_TOKENS:-250000}
+      DEMO_APP_URL: http://demo-app:3001
+    ports:
+      - "4000:4000"
+    volumes:
+      - tester-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      demo-app:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      args:
+        VITE_DEMO_APP_URL: http://demo-app:3001
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+
+volumes:
+  tester-data:

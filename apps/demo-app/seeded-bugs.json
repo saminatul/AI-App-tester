@@ -1,0 +1,28 @@
+{
+  "app": "Vale & Thread boutique",
+  "accounts": [
+    { "email": "maya@vale.test", "password": "password123", "name": "Maya Vale" },
+    { "email": "leo@vale.test", "password": "password123", "name": "Leo Hart" }
+  ],
+  "bugs": [
+    { "id": "BUG-01", "kind": "bug", "category": "functional", "where": "GET /shop/silk-column and GET /salon", "summary": "The silk dress photo and the salon photo return 404." },
+    { "id": "BUG-01c", "kind": "bug", "category": "functional", "where": "GET /help/sizing", "summary": "Size guide in the footer returns 404." },
+    { "id": "BUG-02", "kind": "bug", "category": "reliability", "where": "GET /lookbook", "summary": "Lookbook throws an uncaught TypeError in the browser." },
+    { "id": "BUG-02b", "kind": "bug", "category": "reliability", "where": "GET /lookbook/runway", "summary": "Runway page returns 500 and a stack trace." },
+    { "id": "BUG-03", "kind": "bug", "category": "reliability", "where": "POST /place-order and POST /api/orders", "summary": "A delivery address containing <script> or longer than 2000 characters returns 500 and a stack trace." },
+    { "id": "BUG-04", "kind": "bug", "category": "auth", "where": "GET /account and GET /admin", "summary": "Account and staff pages show names, emails, and phone numbers with no session." },
+    { "id": "BUG-05", "kind": "bug", "category": "api", "where": "GET /api/account", "summary": "Account endpoint returns an API key for anonymous callers and for an invalid bearer token." },
+    { "id": "BUG-06", "kind": "bug", "category": "session", "where": "POST /login Set-Cookie", "summary": "Session cookie has no HttpOnly, Secure, or SameSite flag." },
+    { "id": "BUG-07", "kind": "bug", "category": "session", "where": "POST /place-order", "summary": "The order form has no CSRF token." },
+    { "id": "BUG-08", "kind": "bug", "category": "accessibility", "where": "GET /place-order and GET /salon", "summary": "Order fields have no labels. The salon image has no alt text." },
+    { "id": "BUG-09", "kind": "bug", "category": "performance", "where": "GET /api/reports", "summary": "Reports endpoint waits 3 seconds. Lookbook calls it." },
+    { "id": "BUG-10", "kind": "bug", "category": "auth", "where": "GET /api/orders/:id", "summary": "Any signed-in customer can read any order by changing the id." },
+    { "id": "BUG-12", "kind": "bug", "category": "reliability", "where": "GET /login?failed=1", "summary": "The login page crashes and shows a stack trace." },
+    { "id": "BUG-13", "kind": "bug", "category": "functional", "where": "GET /login and GET /captcha.png", "summary": "Captcha image is broken, the code is printed on the page, and login does not check it." },
+    { "id": "BUG-14", "kind": "bug", "category": "auth", "where": "GET /orders/1042 and GET /orders/1048", "summary": "Order pages are public. Pasting the URL shows another customer's address, email, and phone." },
+    { "id": "IMP-01", "kind": "improvement", "category": "ux", "where": "POST /place-order", "summary": "Empty submit shows no validation message." },
+    { "id": "IMP-02", "kind": "improvement", "category": "session", "where": "all HTML responses", "summary": "CSP, X-Content-Type-Options, X-Frame-Options, and Referrer-Policy are missing." },
+    { "id": "IMP-03", "kind": "improvement", "category": "api", "where": "GET /api/orders", "summary": "Six quick calls do not return 429." },
+    { "id": "BUG-11", "kind": "bug", "category": "api", "where": "CORS headers", "summary": "Access-Control-Allow-Origin * is combined with Allow-Credentials true." }
+  ]
+}

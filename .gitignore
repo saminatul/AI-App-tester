@@ -1,0 +1,15 @@
+node_modules
+dist
+.turbo
+.env
+data
+*.db
+*.db-journal
+coverage
+.DS_Store
+apps/web/dist
+apps/api/dist
+apps/demo-app/dist
+packages/*/dist
+playwright-report
+test-results

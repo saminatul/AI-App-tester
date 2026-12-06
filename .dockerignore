@@ -1,0 +1,13 @@
+node_modules
+**/dist
+data
+.git
+.env
+.env.*
+!.env.example
+*.pdf
+coverage
+playwright-report
+test-results
+**/*.db
+.DS_Store

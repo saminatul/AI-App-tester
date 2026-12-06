@@ -1,0 +1,19 @@
+FROM node:20-bookworm-slim AS build
+RUN npm install -g pnpm@9.15.9
+WORKDIR /app
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc tsconfig.base.json ./
+COPY apps ./apps
+COPY packages ./packages
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter @ai-tester/demo-app build
+
+FROM node:20-bookworm-slim
+WORKDIR /app
+COPY --from=build --chown=node:node /app /app
+USER node
+ENV NODE_ENV=production
+ENV PORT=3001
+EXPOSE 3001
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=5 \
+  CMD node -e "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "apps/demo-app/dist/index.js"]
